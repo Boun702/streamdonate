@@ -1,0 +1,179 @@
+{
+  "info": {
+    "name": "StreamDonate Platform API",
+    "description": "API collection for StreamDonate platform testing",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000",
+      "type": "string"
+    },
+    {
+      "key": "streamerId",
+      "value": "test_streamer",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "Donation API",
+      "item": [
+        {
+          "name": "Create Donation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"streamerId\": \"{{streamerId}}\",\n  \"amount\": 50000,\n  \"currency\": \"LAK\",\n  \"message\": \"Great stream! Keep it up!\",\n  \"anonymous\": false\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/donate/create",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "donate", "create"]
+            }
+          }
+        },
+        {
+          "name": "Webhook Simulation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"transactionId\": \"phapay_txn_{{$randomUUID}}\",\n  \"tag1\": \"{{streamerId}}\",\n  \"tag2\": \"order_{{$timestamp}}\",\n  \"status\": \"success\",\n  \"amount\": 25000,\n  \"currency\": \"LAK\",\n  \"message\": \"Test donation from Postman\",\n  \"donorName\": \"Test Donor\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/payment/webhook",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "payment", "webhook"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Streamer API",
+      "item": [
+        {
+          "name": "Get Streamer Info",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/streamer/{{streamerId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "streamer", "{{streamerId}}"]
+            }
+          }
+        },
+        {
+          "name": "Get Streamer Donations",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/streamer/{{streamerId}}/donations?limit=10&offset=0",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "streamer", "{{streamerId}}", "donations"],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "key": "offset",
+                  "value": "0"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Streamer Settings",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"alertSound\": \"chime\",\n  \"alertAnimation\": \"bounce\",\n  \"displayName\": \"Updated Streamer Name\",\n  \"description\": \"Updated description\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/streamer/{{streamerId}}/settings",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "streamer", "{{streamerId}}", "settings"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Authentication API",
+      "item": [
+        {
+          "name": "Streamlabs OAuth Start",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth/streamlabs",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "streamlabs"]
+            }
+          }
+        },
+        {
+          "name": "Disconnect Streamlabs",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"streamerId\": \"{{streamerId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/streamlabs/disconnect",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "streamlabs", "disconnect"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
+
